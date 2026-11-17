@@ -1,0 +1,32 @@
+{
+  "name": "Bethany Presbyterian Church",
+  "domain": "https://www.bethanypresbyterianontario.com",
+  "tagline": "Love · Forgive · Grow",
+  "addressLine1": "1712 W Idaho Ave",
+  "addressLine2": "Ontario, Oregon 97914",
+  "addressShort": "Ontario, OR 97914",
+  "postalCode": "97914",
+  "mapsUrl": "https://maps.google.com/?q=1712+W+Idaho+Ave,+Ontario,+OR+97914",
+  "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2868.674407379712!2d-116.989916!3d44.02812240000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54af8feedfdea733%3A0x30f1edc4c82bd1a!2sBethany%20Presbyterian%20Church!5e0!3m2!1sen!2sus!4v1775000212797!5m2!1sen!2sus",
+  "worshipSummary": "Sunday, 10:00 – 11:00 AM",
+  "openingHours": "Su 10:00-11:00",
+  "phoneSchema": "+1-541-889-5752",
+  "emailSchema": "bethanypresoffice@gmail.com",
+  "liveUrl": "https://www.facebook.com/BethanyPresbyterianChurch/live/",
+  "giveUrl": "https://secure.myvanco.com/L-ZZ5J",
+  "facebookUrl": "https://www.facebook.com/BethanyPresbyterianChurch/",
+  "youtubeUrl": "https://www.youtube.com/@BethanyPresbyterian-Ont",
+  "nav": [
+    { "label": "Home",    "url": "./index.html" },
+    { "label": "About",   "url": "./about.html" },
+    { "label": "History", "url": "./history.html" },
+    { "label": "Contact", "url": "./contact.html" }
+  ],
+  "footerNav": [
+    { "label": "Home",        "url": "./index.html" },
+    { "label": "About",       "url": "./about.html" },
+    { "label": "Our History", "url": "./history.html" },
+    { "label": "Contact",     "url": "./contact.html" }
+  ],
+  "protectedFiles": ["index", "about", "contact", "history", "easter2026", "pastor-opening", "privacy", "editor", "content", "css", "js", "images"]
+}

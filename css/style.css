@@ -2270,3 +2270,68 @@ small { font-size: var(--text-sm); }
     text-box-edge: cap alphabetic;
   }
 }
+
+
+/* ============================================================
+   24. EDITOR BLOCKS
+   Classes used by pages generated from content/pages/*.json
+   (see editor/js/render.js). Keep in step with that file.
+   ============================================================ */
+
+/* Small uppercase label above a heading (announcements) */
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-cobalt);
+  margin-bottom: var(--space-2);
+}
+
+/* Row of buttons under a text block */
+.block-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.block-buttons--center { justify-content: center; }
+.block-buttons-section .block-buttons { margin-top: var(--space-6); }
+
+/* Single photo with caption */
+.block-image .container { text-align: center; }
+.block-image__figure { margin: 0; }
+.block-image__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+.block-image__caption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--clr-slate);
+  font-style: italic;
+}
+
+/* Bullet list */
+.block-list {
+  margin-top: var(--space-6);
+  padding-left: 1.25rem;
+  color: var(--clr-slate);
+  font-size: var(--text-md);
+  max-width: 65ch;
+}
+.block-list li { margin-bottom: var(--space-3); }
+.block-list li::marker { color: var(--clr-cobalt); }
+
+/* "Open in Google Maps" link under the address */
+.contact-detail__maplink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--clr-cobalt);
+  font-weight: 600;
+  text-decoration: underline;
+}

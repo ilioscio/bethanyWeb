@@ -1,0 +1,95 @@
+{
+  "kind": "home",
+  "slug": "index",
+  "title": "Home",
+  "description": "Bethany Presbyterian Church in Ontario, Oregon. Worship with us Sundays at 10:00 AM. A congregation of the Presbyterian Church (U.S.A.), welcoming all.",
+  "shareDescription": "Sunday worship at 10:00 AM · 1712 W Idaho Ave, Ontario, Oregon",
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Ontario, Oregon · Est. 1904",
+      "title": "Bethany",
+      "subtitle": "Presbyterian Church",
+      "location": "1712 W Idaho Ave · Ontario, Oregon 97914",
+      "liveLabel": "Watch Live",
+      "giveLabel": "Give Online"
+    },
+    {
+      "type": "schedule",
+      "heading": "Preaching Schedule",
+      "note": "Who is in the pulpit this season.",
+      "timeLabel": "Sundays at",
+      "time": "10:00 AM",
+      "cards": [
+        {
+          "month": "November",
+          "tagline": "Gather · Give Thanks · Believe",
+          "advent": false,
+          "rows": [
+            { "date": "Nov 1",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
+            { "date": "Nov 8",  "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Nov 15", "who": "Rev. Steve Toth", "tag": "" },
+            { "date": "Nov 22", "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Nov 29", "who": "Carl Van Weerdhuizen", "tag": "" }
+          ],
+          "footer": "Join us for worship in this season of Thanksgiving."
+        },
+        {
+          "month": "December",
+          "tagline": "Celebrate the Advent Season",
+          "advent": true,
+          "rows": [
+            { "date": "Dec 6",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
+            { "date": "Dec 13", "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Dec 20", "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Dec 24", "who": "Carl Van Weerdhuizen", "tag": "Christmas Eve", "tagStyle": "gold" },
+            { "date": "Dec 27", "who": "Rev. Steve Toth", "tag": "" }
+          ],
+          "footer": "All are welcome at the manger this Advent."
+        }
+      ]
+    },
+    {
+      "type": "welcome",
+      "heading": "Welcome to Bethany",
+      "lead": "A place of grace, belonging, and worship - open to all who seek God.",
+      "body": "We are a congregation of the Presbyterian Church (U.S.A.), rooted in the Reformed tradition and gathered in the heart of Ontario, Oregon. Whether you are a lifelong believer or simply curious, you are welcome here. We invite you to join us for worship, fellowship, and service in our community.",
+      "button": { "label": "Learn About Us", "url": "./about.html" }
+    },
+    {
+      "type": "worship",
+      "heading": "Join Us for Worship",
+      "day": "Sunday Morning Worship",
+      "time": "10:00 – 11:00 AM",
+      "note": "All are welcome · Children welcome in worship",
+      "buttonLabel": "Get Directions"
+    },
+    {
+      "type": "connect",
+      "heading": "Connect With Bethany",
+      "lead": "Worship from anywhere, and support our ministry.",
+      "liveTitle": "Watch Live",
+      "liveBody": "Can't make it in person? Join our Sunday morning service online every week.",
+      "liveLabel": "Watch on Facebook",
+      "giveTitle": "Give Online",
+      "giveBody": "Support Bethany's ministry and mission with a secure online gift.",
+      "giveLabel": "Give Online"
+    },
+    {
+      "type": "location",
+      "heading": "Find Us"
+    },
+    {
+      "type": "social",
+      "heading": "Follow Along",
+      "body": "Stay connected with Bethany throughout the week."
+    },
+    {
+      "type": "announcement",
+      "eyebrow": "Announcement",
+      "heading": "Pastoral Opening",
+      "body": "After ten years of faithful and joyful leadership, Reverend Linda Toth is retiring. We are very grateful for her service and are now prayerfully seeking our next part-time pastor. If you feel called, we would love to hear from you.",
+      "button": { "label": "Learn About the Opening", "url": "./pastor-opening.html" }
+    }
+  ]
+}

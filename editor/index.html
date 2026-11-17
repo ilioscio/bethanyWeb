@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bethany Editor</title>
+  <link rel="icon" type="image/svg+xml" href="../images/emblem-color.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ═══ Connect screen ═══ -->
+  <section id="screen-connect" class="connect" hidden aria-labelledby="connect-heading">
+    <form id="connect-form" class="connect__card">
+      <img src="../images/emblem-color.svg" alt="" width="42" height="60">
+      <h1 id="connect-heading">Bethany Editor</h1>
+      <p>Paste the publishing key the developer gave you. You only need to do this once on this computer.</p>
+      <label for="token-input">Publishing key</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" required>
+      <p id="connect-error" class="error" hidden role="alert"></p>
+      <button type="submit" class="btn-e btn-e--primary">Connect</button>
+      <p class="muted small">The key is stored only in this browser. Never email it or post it anywhere.</p>
+    </form>
+  </section>
+
+  <!-- ═══ Editor screen ═══ -->
+  <div id="screen-editor" class="editor" hidden>
+
+    <header class="topbar">
+      <div class="topbar__brand">
+        <img src="../images/emblem-color.svg" alt="" width="21" height="30">
+        <span>Bethany Editor</span>
+      </div>
+      <div class="topbar__status" aria-live="polite" id="draft-status"></div>
+      <div class="topbar__actions">
+        <a id="btn-view-live" class="btn-e btn-e--ghost" href="../" target="_blank" rel="noopener">View live site ↗</a>
+        <details class="menu">
+          <summary class="btn-e btn-e--ghost" aria-label="More actions">⋯</summary>
+          <ul>
+            <li><button type="button" id="btn-undo">Undo the last publish</button></li>
+            <li><button type="button" id="btn-discard">Discard unpublished changes</button></li>
+            <li><button type="button" id="btn-delete" class="danger">Remove this page from the website</button></li>
+            <li><a href="./help.html" target="_blank" rel="noopener">Help ↗</a></li>
+            <li><button type="button" id="btn-disconnect">Disconnect this computer</button></li>
+          </ul>
+        </details>
+        <button type="button" id="btn-publish" class="btn-e btn-e--primary">Publish</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Pages">
+      <h2 class="sidebar__heading">Pages</h2>
+      <ul id="page-list" class="page-list" role="list"></ul>
+      <button type="button" id="btn-new-page" class="btn-e btn-e--small">+ New page</button>
+
+      <h2 class="sidebar__heading sidebar__heading--sub">Managed by the developer</h2>
+      <ul id="dev-pages" class="dev-pages" role="list"></ul>
+      <p class="muted small">To change these pages, or the menu at the top of the site, contact the developer.</p>
+    </aside>
+
+    <main id="main" class="workspace">
+
+      <section class="form" aria-labelledby="editor-title">
+        <div class="form__head">
+          <h1 id="editor-title">Page</h1>
+          <code id="editor-file"></code>
+        </div>
+
+        <p id="draft-banner" class="notice" hidden>You have unpublished changes on this page. They are saved on this computer until you Publish or discard them.</p>
+
+        <div id="page-settings" class="page-settings"></div>
+
+        <div class="blocks-head">
+          <h2>Sections</h2>
+          <span id="block-count" class="muted small"></span>
+        </div>
+        <div id="block-list" class="block-list"></div>
+
+        <details id="add-details" class="add">
+          <summary class="btn-e">+ Add a section</summary>
+          <ul id="add-menu" class="add-menu" role="list"></ul>
+        </details>
+      </section>
+
+      <section class="preview-pane" aria-label="Preview">
+        <div class="preview-bar">
+          <span class="preview-bar__title">Preview</span>
+          <div class="seg" role="group" aria-label="Preview width">
+            <button type="button" data-preview-mode="desktop" aria-pressed="true">Computer</button>
+            <button type="button" data-preview-mode="phone" aria-pressed="false">Phone</button>
+          </div>
+          <button type="button" id="btn-refresh-preview" class="btn-e btn-e--ghost btn-e--small">Refresh</button>
+        </div>
+        <div id="preview-wrap" class="preview-wrap" data-mode="desktop">
+          <iframe id="preview" title="Preview of the page as it will appear on the website" sandbox="allow-same-origin allow-scripts allow-popups"></iframe>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══ Shared bits ═══ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="busy" class="busy" hidden aria-live="assertive">
+    <div class="busy__card"><span class="spinner" aria-hidden="true"></span><span id="busy-msg">Working…</span></div>
+  </div>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal__actions">
+      <button type="button" id="modal-cancel" class="btn-e">Cancel</button>
+      <button type="button" id="modal-ok" class="btn-e btn-e--primary">OK</button>
+    </div>
+  </dialog>
+
+  <script src="./js/render.js"></script>
+  <script src="./js/blocks.js"></script>
+  <script src="./js/github.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

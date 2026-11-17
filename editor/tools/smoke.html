@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Editor smoke test</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+  #log { padding: 0.75rem 1rem; background: #111; color: #ddd; max-height: 40vh; overflow: auto; white-space: pre-wrap; margin: 0; }
+  .ok { color: #7ee787; } .fail { color: #ff7b72; font-weight: bold; }
+  iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<pre id="log">Developer smoke test. Serve the repo root (e.g. bun editor/tools/serve.js) and open editor/tools/smoke.html.
+</pre>
+<img src="/__slow?ms=12000" alt="" hidden>
+<iframe id="f" src="../index.html?local" title="editor under test"></iframe>
+<script>
+(async function () {
+  const log = document.getElementById('log');
+  const f = document.getElementById('f');
+  let fails = 0;
+  const out = (cls, msg) => { const s = document.createElement('span'); s.className = cls; s.textContent = msg + '\n'; log.appendChild(s); log.scrollTop = 1e9; };
+  const ok = (cond, msg) => { if (cond) out('ok', '✔ ' + msg); else { fails++; out('fail', '✘ ' + msg); } };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const until = async (fn, msg, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { try { const v = fn(); if (v) return v; } catch (e) {} await sleep(50); } throw new Error('timeout: ' + msg); };
+  const w = () => f.contentWindow, d = () => f.contentDocument;
+  const $ = s => d().querySelector(s), $$ = s => Array.from(d().querySelectorAll(s));
+  const type = (el, v) => { el.value = v; el.dispatchEvent(new (w().Event)('input', { bubbles: true })); el.dispatchEvent(new (w().Event)('change', { bubbles: true })); };
+  const clickModalOk = async () => { await until(() => $('#modal').open, 'modal open'); const title = $('#modal-title').textContent; $('#modal-ok').click(); await sleep(50); return title; };
+
+  try {
+    await until(() => $('#screen-editor') && !$('#screen-editor').hidden && $$('#block-list .block').length === 8, 'editor loaded with 8 home blocks');
+    ok(true, 'editor loaded in local mode; home page has 8 sections');
+    const api = w().__bethanyEditor;
+    ok(api && api.state.site.name, 'site settings loaded: ' + api.state.site.name);
+
+    // Preview rendered?
+    await until(() => $('#preview').srcdoc.includes('Preaching Schedule'), 'home preview');
+    ok(true, 'home preview contains the preaching schedule');
+    ok($('#preview').srcdoc.includes('<base href="../">') && !$('#preview').srcdoc.includes('goatcounter'), 'preview has base href and no analytics');
+
+    // Edit a field on the home page → preview updates, draft saved
+    $$('#block-list .block .block__toggle')[2].click();
+    const welcomeHeading = await until(() => $$('#block-list .block')[2].querySelector('input[type=text]'), 'welcome heading input');
+    type(welcomeHeading, 'Welcome, friends');
+    await until(() => $('#preview').srcdoc.includes('Welcome, friends'), 'preview updated');
+    ok(true, 'editing a field updates the preview');
+    ok(localStorage.getItem('bethany-editor-draft:home'), 'draft autosaved to localStorage');
+
+    // New page
+    $('#btn-new-page').click();
+    await until(() => $('#modal').open, 'new page modal');
+    type($('#np-name'), 'Christmas Eve Service');
+    ok(d().querySelector('#modal-body .muted').textContent.includes('christmas-eve-service.html'), 'slug preview shows christmas-eve-service.html');
+    $('#modal-ok').click();
+    await until(() => $('#editor-title').textContent === 'Christmas Eve Service', 'new page opened');
+    ok($$('#block-list .block').length === 2, 'new page starts with banner + text section');
+    ok($$('#page-list .page-item').length === 2, 'page list shows 2 pages');
+
+    // Add a bullet list block
+    const addBtn = $$('.add-item').find(b => b.textContent.includes('Bullet list'));
+    addBtn.click();
+    await until(() => $$('#block-list .block').length === 3, 'list block added');
+    ok(true, 'bullet list section added');
+    const listBlock = $$('#block-list .block')[2];
+    type(listBlock.querySelector('textarea'), 'Carols at 6\nCandlelight at 7');
+    await until(() => $('#preview').srcdoc.includes('<li>Carols at 6</li>'), 'list in preview');
+    ok(true, 'list items appear in preview');
+
+    // Add a photo block and upload a file through the file input
+    $$('.add-item').find(b => b.textContent.includes('Photo')).click();
+    await until(() => $$('#block-list .block').length === 4, 'photo block added');
+    const photoBlock = $$('#block-list .block')[3];
+    const blob = await (await fetch('../../images/bethany_palms.jpg')).blob();
+    const file = new (w().File)([blob], 'palms.jpg', { type: 'image/jpeg' });
+    const dt = new (w().DataTransfer)(); dt.items.add(file);
+    const fi = photoBlock.querySelector('input[type=file]');
+    fi.files = dt.files; fi.dispatchEvent(new (w().Event)('change', { bubbles: true }));
+    await until(() => photoBlock.querySelector('.image-thumb').src.startsWith('data:image/jpeg'), 'photo resized to data URL', 15000);
+    ok(true, 'photo uploaded and resized in-browser');
+
+    // Validation: publish with missing alt text
+    $('#btn-publish').click();
+    let t = await clickModalOk();
+    ok(t === 'A few things to fix first', 'publish blocked by validation (missing alt text): ' + t);
+    type(photoBlock.querySelector('input[id$=alt]'), 'Palm branches on the church steps');
+
+    // Publish for real (local mode)
+    $('#btn-publish').click();
+    t = await clickModalOk();
+    ok(t === 'Publish to the website?', 'publish confirmation shown');
+    await until(() => api.gh.log.length === 1, 'commit made');
+    const files = Object.keys(api.gh.files);
+    ok(files.includes('christmas-eve-service.html') && files.includes('content/pages/christmas-eve-service.json'), 'commit contains html + json: ' + files.join(', '));
+    ok(files.some(p => /^images\/uploads\/christmas-eve-service-.*\.jpg$/.test(p)), 'commit contains the uploaded photo');
+    const html = api.gh.files['christmas-eve-service.html'];
+    ok(html.includes('<h1 class="page-banner__title">Christmas Eve Service</h1>'), 'generated html has the banner h1');
+    ok(html.includes('alt="Palm branches on the church steps"'), 'generated html has the alt text');
+    ok(/src="\.\/images\/uploads\//.test(html), 'generated html points at the committed photo, not a data URL');
+    ok(html.includes('goatcounter') && !html.includes('<base '), 'published html has analytics and no base tag');
+    ok(!localStorage.getItem('bethany-editor-draft:christmas-eve-service'), 'draft cleared after publish');
+
+    // Undo
+    $('#btn-undo').click();
+    t = await clickModalOk();
+    ok(t === 'Undo the last publish?', 'undo confirmation shown');
+    await until(() => api.gh.log[0].commit.message.startsWith('editor: undo'), 'undo commit');
+    ok(api.gh.files['christmas-eve-service.html'] === undefined, 'undo removed the published page');
+    await until(() => $('#editor-title').textContent === 'Home page', 'back on home after undo');
+    ok(true, 'editor returned to Home after undo');
+
+    // Home draft still there?
+    ok($$('#block-list .block')[2].querySelector('.block__summary').textContent === 'Welcome, friends', 'home draft survived page switches');
+
+    // Discard home draft
+    $('#btn-discard').click();
+    t = await clickModalOk();
+    await until(() => $$('#block-list .block')[2].querySelector('.block__summary').textContent === 'Welcome to Bethany', 'draft discarded');
+    ok(true, 'discard restores the published version');
+  } catch (e) { fails++; out('fail', '✘ ' + e.message); }
+  out(fails ? 'fail' : 'ok', fails ? fails + ' FAILED' : 'ALL PASSED');
+  document.title = fails ? 'SMOKE FAIL' : 'SMOKE PASS';
+})();
+</script>
+</body>
+</html>

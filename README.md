@@ -456,6 +456,13 @@ the code in that file to see it in context.
 
 ## Adding a New Page
 
+> **There is now an easier way.** The church office can add pages and update the
+> home page through the editor at `/editor/` without touching any code. See
+> `EDITOR.md` (developer setup) and `editor/help.html` (user guide).
+> Note that `index.html` is generated from `content/pages/home.json`; edit the
+> JSON or use the editor, not the HTML.
+
+
 Adding a new page (like a History page or a Photo Gallery) takes about 10 minutes:
 
 1. **Make a copy** of `about.html` and rename it, for example, `history.html`.

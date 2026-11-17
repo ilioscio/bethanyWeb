@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Help — Bethany Editor</title>
+  <link rel="icon" type="image/svg+xml" href="../images/emblem-color.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./editor.css">
+  <style>
+    .help { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .help h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .help h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+    .help li { margin-bottom: 0.4rem; }
+    .help kbd { background: var(--e-lavender); padding: 0.1rem 0.4rem; border-radius: 4px; font-family: inherit; font-weight: 600; }
+    .tip { background: #fff7e0; border: 1px solid #f1d98a; border-radius: 8px; padding: 0.75rem 1rem; }
+  </style>
+</head>
+<body>
+  <main class="help">
+    <p><a href="./">← Back to the editor</a></p>
+    <h1>Bethany Editor help</h1>
+    <p class="muted">Everything you need to update the church website. Nothing you do here can break the design: the editor only lets you change words, photos, and links inside pre-built sections.</p>
+
+    <h2>The one-time setup</h2>
+    <ol>
+      <li>Open <strong>bethanypresbyterianontario.com/editor/</strong> and bookmark it.</li>
+      <li>Paste the <strong>publishing key</strong> the developer gave you and click <kbd>Connect</kbd>. You only do this once per computer.</li>
+    </ol>
+    <p class="tip">Treat the key like a password. Do not email it, print it, or post it anywhere. If it is ever lost, tell the developer and a new one will be issued; the old one stops working immediately.</p>
+
+    <h2>Changing the home page</h2>
+    <ol>
+      <li>Click <strong>Home</strong> in the left column.</li>
+      <li>Each part of the page is a <strong>section</strong>. Click a section's name to open it and edit its text.</li>
+      <li>Untick <kbd>Show</kbd> to hide a section temporarily (for example the preaching schedule between seasons). Tick it again to bring it back.</li>
+      <li>Use <kbd>↑</kbd> and <kbd>↓</kbd> to move a section up or down the page.</li>
+      <li>Watch the <strong>Preview</strong> on the right. Click <kbd>Phone</kbd> to see how it looks on a mobile phone.</li>
+      <li>When you are happy, click <kbd>Publish</kbd>. The live website updates in about a minute.</li>
+    </ol>
+
+    <h2>Adding a new page</h2>
+    <ol>
+      <li>Click <kbd>+ New page</kbd> and type a name, for example <em>Christmas Eve Service</em>. The web address is made for you.</li>
+      <li>The page starts with a title banner and one text section. Click <kbd>+ Add a section</kbd> to add more: announcements, photos, buttons, bullet lists, YouTube videos, or a preaching schedule.</li>
+      <li>Click <kbd>Publish</kbd>. The page is now live at the address shown under its name.</li>
+      <li><strong>Link to it</strong> so people can find it: open the Home page, add an <em>Announcement</em> or <em>Buttons</em> section, and pick your new page from the <em>Pick a page…</em> list.</li>
+    </ol>
+    <p>The menu at the top of the website is managed by the developer, so new pages do not appear there automatically. Ask if you would like one added.</p>
+
+    <h2>Writing text</h2>
+    <ul>
+      <li>Leave an <strong>empty line</strong> between paragraphs.</li>
+      <li><code>**two stars**</code> around words makes them <strong>bold</strong>.</li>
+      <li><code>_underscores_</code> around words makes them <em>italic</em>.</li>
+      <li>To link words, write <code>[the words](./about.html)</code> or <code>[the words](https://example.com)</code>.</li>
+    </ul>
+
+    <h2>Photos</h2>
+    <ul>
+      <li>Add a <em>Photo</em> section, click <kbd>Choose a photo</kbd>, and pick a JPG or PNG from your computer. Big photos are shrunk automatically.</li>
+      <li>Always fill in the <strong>description for blind visitors</strong>. Say what is in the picture, as if describing it over the phone: "The choir singing at the Christmas Eve service."</li>
+      <li>If the photo is purely decorative and carries no information, tick the <em>decorative</em> box instead.</li>
+    </ul>
+
+    <h2>Drafts, mistakes, and undo</h2>
+    <ul>
+      <li>Everything you type is <strong>saved automatically on this computer</strong> as a draft. Nothing reaches the website until you click <kbd>Publish</kbd>.</li>
+      <li>A page with unpublished changes shows a <em>draft</em> label in the left column.</li>
+      <li>Changed your mind? Open the <kbd>⋯</kbd> menu and choose <em>Discard unpublished changes</em>.</li>
+      <li>Published something wrong? Open <kbd>⋯</kbd> and choose <em>Undo the last publish</em>. The website goes back to how it was before.</li>
+      <li>To take a page off the website entirely, open it and choose <em>Remove this page from the website</em> from the <kbd>⋯</kbd> menu.</li>
+    </ul>
+
+    <h2>Things the editor will not let you do</h2>
+    <ul>
+      <li>Change the menu at the top of the site, the footer, colors, or fonts.</li>
+      <li>Edit the About, Contact, History, Easter, Pastor Opening, or Privacy pages.</li>
+      <li>Change the address, phone number, or email shown in the footer and map section.</li>
+    </ul>
+    <p>For any of these, contact the developer.</p>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><strong>"That key was not accepted."</strong> Check that the whole key was pasted with no spaces. If it still fails, the key may have expired; ask the developer for a new one.</li>
+      <li><strong>"Publishing failed."</strong> Check your internet connection and try again. Your draft is safe.</li>
+      <li><strong>The website does not show my change.</strong> Wait two minutes, then reload the page with <kbd>Ctrl</kbd>+<kbd>F5</kbd> (or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).</li>
+    </ul>
+  </main>
+</body>
+</html>
