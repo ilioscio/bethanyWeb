@@ -39,7 +39,7 @@
           "tagline": "Gather · Sing · Give Praise",
           "alt": true,
           "rows": [
-            { "date": "Feb 7",  "who": "Rev. Marianne Paul", "tag": "" },
+            { "date": "Feb 7",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
             { "date": "Feb 14", "who": "Randall Marshall", "tag": "" },
             { "date": "Feb 21", "who": "Carl Van Weerdhuizen", "tag": "" },
             { "date": "Feb 28", "who": "Carl Van Weerdhuizen", "tag": "" }
