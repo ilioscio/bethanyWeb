@@ -136,7 +136,7 @@
         { key: 'cards', kind: 'list', label: 'Months', max: 4, fields: [
           { key: 'month', kind: 'text', label: 'Month', required: true },
           { key: 'tagline', kind: 'text', label: 'Tagline' },
-          { key: 'advent', kind: 'bool', label: 'Dark blue header (Advent style)' },
+          { key: 'alt', kind: 'bool', label: 'Alternate style (dark blue header)' },
           { key: 'rows', kind: 'list', label: 'Sundays', max: 6, fields: [
             { key: 'date', kind: 'text', label: 'Date', placeholder: 'Nov 1' },
             { key: 'who', kind: 'text', label: 'Preacher' },
@@ -147,7 +147,7 @@
         ] }
       ],
       defaults: { heading: 'Preaching Schedule', note: 'Who is in the pulpit this season.', timeLabel: 'Sundays at', time: '10:00 AM',
-        cards: [{ month: 'Month', tagline: '', advent: false, rows: [{ date: '', who: '', tag: '', tagStyle: 'sage' }], footer: '' }] }
+        cards: [{ month: 'Month', tagline: '', alt: false, rows: [{ date: '', who: '', tag: '', tagStyle: 'sage' }], footer: '' }] }
     },
 
     /* ── Home page blocks (fixed, can be hidden) ───────── */

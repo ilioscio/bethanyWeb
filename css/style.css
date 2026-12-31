@@ -2115,7 +2115,7 @@ small { font-size: var(--text-sm); }
   text-align: center;
 }
 
-.preach-card--advent .preach-card__header {
+.preach-card--alt .preach-card__header {
   background-color: var(--clr-navy);
 }
 
@@ -2134,7 +2134,7 @@ small { font-size: var(--text-sm); }
   color: var(--clr-cobalt-pale);
 }
 
-.preach-card--advent .preach-card__tagline {
+.preach-card--alt .preach-card__tagline {
   color: var(--clr-gold-light);
 }
 

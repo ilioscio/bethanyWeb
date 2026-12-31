@@ -253,7 +253,7 @@
     }
     h += '</header>\n<div class="preach-grid">\n';
     (b.cards || []).forEach(function (c) {
-      h += '<article class="preach-card' + (c.advent ? ' preach-card--advent' : '') + '">\n<div class="preach-card__header">\n' +
+      h += '<article class="preach-card' + ((c.alt || c.advent) ? ' preach-card--alt' : '') + '">\n<div class="preach-card__header">\n' +
         '<h3 class="preach-card__month">' + esc(c.month) + '</h3>\n' +
         (c.tagline ? '<p class="preach-card__tagline">' + esc(c.tagline) + '</p>\n' : '') + '</div>\n<ul class="preach-list">\n';
       (c.rows || []).forEach(function (r) {

@@ -22,30 +22,29 @@
       "time": "10:00 AM",
       "cards": [
         {
-          "month": "November",
-          "tagline": "Gather · Give Thanks · Believe",
-          "advent": false,
+          "month": "January",
+          "tagline": "Celebrate the new year",
+          "alt": false,
           "rows": [
-            { "date": "Nov 1",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
-            { "date": "Nov 8",  "who": "Carl Van Weerdhuizen", "tag": "" },
-            { "date": "Nov 15", "who": "Rev. Steve Toth", "tag": "" },
-            { "date": "Nov 22", "who": "Carl Van Weerdhuizen", "tag": "" },
-            { "date": "Nov 29", "who": "Carl Van Weerdhuizen", "tag": "" }
+            { "date": "Jan 3",  "who": "Carl Van Weerdhuizen", "tag": "Communion", "tagStyle": "sage" },
+            { "date": "Jan 10", "who": "Rev. Marianne Paul", "tag": "" },
+            { "date": "Jan 17", "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Jan 24", "who": "Rev. Seth Wheeler", "tag": "" },
+            { "date": "Jan 31", "who": "Carl Van Weerdhuizen", "tag": "" }
           ],
-          "footer": "Join us for worship in this season of Thanksgiving."
+          "footer": "Join us and celebrate this new year together."
         },
         {
-          "month": "December",
-          "tagline": "Celebrate the Advent Season",
-          "advent": true,
+          "month": "February",
+          "tagline": "Gather · Sing · Give Praise",
+          "alt": true,
           "rows": [
-            { "date": "Dec 6",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
-            { "date": "Dec 13", "who": "Carl Van Weerdhuizen", "tag": "" },
-            { "date": "Dec 20", "who": "Carl Van Weerdhuizen", "tag": "" },
-            { "date": "Dec 24", "who": "Carl Van Weerdhuizen", "tag": "Christmas Eve", "tagStyle": "gold" },
-            { "date": "Dec 27", "who": "Rev. Steve Toth", "tag": "" }
+            { "date": "Feb 7",  "who": "Rev. Marianne Paul", "tag": "" },
+            { "date": "Feb 14", "who": "Randall Marshall", "tag": "" },
+            { "date": "Feb 21", "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Feb 28", "who": "Carl Van Weerdhuizen", "tag": "" }
           ],
-          "footer": "All are welcome at the manger this Advent."
+          "footer": "Everyone is welcome, join us in praise."
         }
       ]
     },
