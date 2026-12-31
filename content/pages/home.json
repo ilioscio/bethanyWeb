@@ -26,8 +26,8 @@
           "tagline": "Celebrate the new year",
           "alt": false,
           "rows": [
-            { "date": "Jan 3",  "who": "Carl Van Weerdhuizen", "tag": "Communion", "tagStyle": "sage" },
-            { "date": "Jan 10", "who": "Rev. Marianne Paul", "tag": "" },
+            { "date": "Jan 3",  "who": "Carl Van Weerdhuizen", "tag": "" },
+            { "date": "Jan 10",  "who": "Rev. Marianne Paul", "tag": "Communion", "tagStyle": "sage" },
             { "date": "Jan 17", "who": "Carl Van Weerdhuizen", "tag": "" },
             { "date": "Jan 24", "who": "Rev. Seth Wheeler", "tag": "" },
             { "date": "Jan 31", "who": "Carl Van Weerdhuizen", "tag": "" }
